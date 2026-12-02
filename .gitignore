@@ -1,0 +1,14 @@
+# Local maintainer privacy denylist (never commit)
+.privacy-denylist.local
+
+# Build & distributable artifacts
+dist/
+*.skill
+
+# Python / OS / temp noise
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

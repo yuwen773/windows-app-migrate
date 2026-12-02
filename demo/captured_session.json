@@ -1,0 +1,93 @@
+{
+    "capturedAt":  "2026-12-02",
+    "scenes":  [
+                   {
+                       "pill":  "1. Read-Only Audit",
+                       "title":  "Stage 1: 4-Signal Attribution \u0026 Protected Sibling Detection (Zero Mutations)",
+                       "command":  ".\\scripts\\app-audit.ps1 -TargetExe D:\\DemoBox\\Apps\\ChatApp.exe",
+                       "exitCode":  0,
+                       "lines":  [
+                                     "============================================================",
+                                     " Windows App Migrate - Read-Only Attribution \u0026 Coupling Audit",
+                                     "============================================================",
+                                     " IS_ADMIN   : False",
+                                     " SOURCE_DIR : D:\\DemoBox\\Apps",
+                                     " TARGET_EXE : D:\\DemoBox\\Apps\\ChatApp.exe",
+                                     " KEYWORD    : ChatApp",
+                                     "[SIGNAL 1 - MANIFEST] Parsed D:\\DemoBox\\Apps\\Uninstall.xml -\u003e 6 top-level item(s)",
+                                     "[SIGNAL 2 - SIGNER] Target signer: \u003cunsigned\u003e",
+                                     "[SIGNAL 3 - TIME]   Target LastWriteTime: 2026-12-02 22:52:00",
+                                     "",
+                                     "[LAYOUT] Flat/Shared Parent Detected = True | TotalTop=9",
+                                     "  Attributed Files    : 4",
+                                     "  Attributed Dirs     : 2 (extension, versions)",
+                                     "  Ambiguous (Review)  : 1 (portable-tool.exe)",
+                                     "  Protected Neighbors : 2 (SiblingAppSignals=2)",
+                                     "",
+                                     "--- PROCESSES \u0026 FILE HANDLES ---",
+                                     "  Running target procs : 0",
+                                     "  Handle lockers       : 0 (checked 6 files)",
+                                     "",
+                                     "============================================================",
+                                     " RECOMMENDED TIER : Tier 1 (Portable / Low-Coupling)",
+                                     " RATIONALE        : No Windows services, Appx sparse packages, or deep machine-wide hooks detected.",
+                                     "============================================================"
+                                 ]
+                   },
+                   {
+                       "pill":  "2. Auth Gate",
+                       "title":  "Safety Gate: Unconfirmed -Execute Blocked Before Any File Moves",
+                       "command":  ".\\scripts\\invoke-app-relocate.ps1 -PlanPath .\\plan.json -Execute",
+                       "exitCode":  2,
+                       "lines":  [
+                                     "BLOCKED BY AUTHORIZATION GATE: -Execute requires explicit -ConfirmedByUser after reviewing Dry-Run preview."
+                                 ]
+                   },
+                   {
+                       "pill":  "3. Box \u0026 Verify",
+                       "title":  "Stage 3-4: Atomic Boxing + Manifest/.lnk Remap + Neighbor Integrity Diff=0",
+                       "command":  ".\\scripts\\invoke-app-relocate.ps1 -PlanPath .\\plan.json -Execute -ConfirmedByUser",
+                       "exitCode":  0,
+                       "lines":  [
+                                     "[OK] Pre-flight passed: 0 running target procs, 0 OS handle locks (6 files checked).",
+                                     "[UNDO READY] D:\\DemoBox\\Runs\\20261202_chatapp_box\\undo.ps1",
+                                     "[MOVE:FILE] ChatApp.exe",
+                                     "[MOVE:FILE] vcruntime140.dll",
+                                     "[MOVE:FILE] shell_ext_64.dll",
+                                     "[MOVE:FILE] Uninstall.xml",
+                                     "[MOVE:DIR_ATOMIC] versions\\",
+                                     "[MOVE:DIR_ATOMIC] extension\\",
+                                     "[TEXT] Uninstall.xml changed=True",
+                                     "[TEXT] Uninstall.xml changed=True",
+                                     "[LNK:USER] D:\\DemoBox\\ChatApp.lnk -\u003e D:\\DemoBox\\Apps\\ChatApp\\ChatApp.exe",
+                                     "[EXECUTE COMPLETE] Run directory: D:\\DemoBox\\Runs\\20261202_chatapp_box",
+                                     "--- verify-relocation.ps1 ---",
+                                     "============================================================",
+                                     " Windows App Migrate - Post-Migration Verification Gate",
+                                     " RunDir : D:\\DemoBox\\Runs\\20261202_chatapp_box",
+                                     "============================================================",
+                                     "[PASS] Protected Neighbor Integrity :: Before=3, After=3, Diff=0",
+                                     "[PASS] Old-Root Cleanliness :: Remaining moved items in old root=0",
+                                     "[PASS] Target Completeness :: Missing items in target=0",
+                                     "[PASS] Text Rewrite (Uninstall.xml) :: Contains expected replacement=\u0027D:\\DemoBox\\Apps\\ChatApp\\\u0027",
+                                     "[PASS] Text Rewrite (Uninstall.xml) :: Contains expected replacement=\u0027path=\"D:\\DemoBox\\Apps\\ChatApp\"\u0027",
+                                     "[PASS] Shortcut (ChatApp.lnk) :: Target=D:\\DemoBox\\Apps\\ChatApp\\ChatApp.exe | WorkDir=D:\\DemoBox\\Apps\\ChatApp",
+                                     "[PASS] User Data Intact :: Path=D:\\DemoBox\\SocialMedia\\ChatApp",
+                                     "",
+                                     "============================================================",
+                                     " VERIFICATION SUMMARY: PASS=7 | FAIL=0",
+                                     "============================================================"
+                                 ]
+                   },
+                   {
+                       "pill":  "4. LIFO Undo",
+                       "title":  "Reversible Rollback: 100% Restoration of Files, Manifest \u0026 Shortcuts",
+                       "command":  ".\\undo.ps1 -ConfirmUndo",
+                       "exitCode":  0,
+                       "lines":  [
+                                     "[UNDO COMPLETE] User-mode rollback finished.",
+                                     "[VERIFIED] ChatApp.exe restored to D:\\DemoBox\\Apps: True [VERIFIED] Target subfolder removed cleanly: True [VERIFIED] Shortcut Target restored: D:\\DemoBox\\Apps\\ChatApp.exe"
+                                 ]
+                   }
+               ]
+}

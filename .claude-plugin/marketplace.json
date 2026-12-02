@@ -1,0 +1,29 @@
+{
+  "name": "windows-app-migrate",
+  "owner": {
+    "name": "yuwen773"
+  },
+  "metadata": {
+    "description": "Windows 10/11 application relocator - read-only 4-signal ownership attribution, full coupling audit (registry, URL protocols, .lnk, Win11 Sparse Appx ExternalLocation, Firewall), split-privilege execution with single UAC launcher, and automatic LIFO undo rollback.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "windows-app-migrate",
+      "source": "./",
+      "description": "Safely box flat/root-installed Windows apps and relocate eligible desktop apps with zero neighbor damage, full pointer remapping, Win11 Sparse Appx Remove-then-Add rebinding, and LIFO rollback.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": [
+        "windows",
+        "app-relocator",
+        "flat-install",
+        "registry",
+        "appx",
+        "sparse-package",
+        "rollback",
+        "powershell"
+      ]
+    }
+  ]
+}
