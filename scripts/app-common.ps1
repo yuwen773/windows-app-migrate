@@ -235,3 +235,20 @@ function Get-CommonShortcutRoots {
     )
     return @($roots | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -Unique)
 }
+
+function Resolve-CanonicalPath {
+    <#
+    .SYNOPSIS
+        Normalizes Windows 8.3 short paths (e.g. RUNNER~1) and trailing slashes
+        into canonical long filesystem paths for reliable comparison.
+    #>
+    param([string]$Path)
+    if ([string]::IsNullOrWhiteSpace($Path)) { return '' }
+    $trimmed = $Path.Trim().TrimEnd('\')
+    if (Test-Path -LiteralPath $trimmed) {
+        try {
+            return (Get-Item -LiteralPath $trimmed -Force).FullName.TrimEnd('\')
+        } catch {}
+    }
+    return [System.IO.Path]::GetFullPath($trimmed).TrimEnd('\')
+}

@@ -109,7 +109,8 @@ if ($LASTEXITCODE -eq 0 -and ($auditOut -join "`n") -match 'Usage:') {
 
 # 5. End-to-End Isolated Sandbox Test:
 #    Auth Gate -> Neighbor Guard -> Dry-Run -> Authorized Execute -> verify-relocation -> LIFO Undo
-$sandbox = Join-Path $env:TEMP ("win_app_migrate_sandbox_" + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+$tempCanonical = (Get-Item -LiteralPath $env:TEMP -Force).FullName.TrimEnd('\')
+$sandbox = Join-Path $tempCanonical ("win_app_migrate_sandbox_" + [Guid]::NewGuid().ToString('N').Substring(0, 8))
 try {
     $srcDir   = Join-Path $sandbox 'SharedApps'
     $dstDir   = Join-Path $srcDir  'DemoApp'

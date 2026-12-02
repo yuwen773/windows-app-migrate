@@ -88,7 +88,7 @@ foreach ($r in (@($plan.hkcuRegistry) + @($plan.hklmRegistry))) {
     Assert-Check ("Registry ($k :: $vn)") ([string]$actual -eq [string]$r.newValue) ("Actual=$actual")
 }
 
-# 5. Shortcuts (.lnk)
+# 5. Shortcuts (.lnk) - normalize Windows 8.3 short paths (e.g. RUNNER~1 vs runneradmin)
 $shell = New-Object -ComObject WScript.Shell
 foreach ($s in @($plan.shortcuts)) {
     if (-not $s) { continue }
@@ -96,8 +96,16 @@ foreach ($s in @($plan.shortcuts)) {
     if (Test-Path -LiteralPath $sp -PathType Leaf) {
         $sc = $shell.CreateShortcut($sp)
         $ok = $true
-        if ($s.newTargetPath -and $sc.TargetPath -ne [string]$s.newTargetPath) { $ok = $false }
-        if ($s.newWorkingDir -and $sc.WorkingDirectory -ne [string]$s.newWorkingDir) { $ok = $false }
+        if ($s.newTargetPath) {
+            $actT = Resolve-CanonicalPath -Path $sc.TargetPath
+            $expT = Resolve-CanonicalPath -Path ([string]$s.newTargetPath)
+            if (-not [string]::Equals($actT, $expT, [System.StringComparison]::OrdinalIgnoreCase)) { $ok = $false }
+        }
+        if ($s.newWorkingDir) {
+            $actW = Resolve-CanonicalPath -Path $sc.WorkingDirectory
+            $expW = Resolve-CanonicalPath -Path ([string]$s.newWorkingDir)
+            if (-not [string]::Equals($actW, $expW, [System.StringComparison]::OrdinalIgnoreCase)) { $ok = $false }
+        }
         Assert-Check ("Shortcut ($(Split-Path -Leaf $sp))") $ok ("Target=$($sc.TargetPath) | WorkDir=$($sc.WorkingDirectory)")
     } else {
         Assert-Check ("Shortcut ($sp)") $false "File not found"
