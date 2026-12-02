@@ -7,6 +7,7 @@
 > *「装软件时少打一层子目录，几十个 DLL 直接散在公共软件目录下——不敢点卸载怕连带误杀 37 个邻居，直接拖文件夹又会把注册表、协议、快捷方式和 Win11 右键菜单全拖碎。」*
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-windows--app--migrate-blueviolet)](SKILL.md)
+[![skills.sh](https://skills.sh/b/yuwen773/windows-app-migrate)](https://skills.sh/yuwen773/windows-app-migrate)
 [![Windows CI](https://github.com/yuwen773/windows-app-migrate/actions/workflows/ci.yml/badge.svg)](https://github.com/yuwen773/windows-app-migrate/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-blue)](SKILL.md)
 [![Runtime](https://img.shields.io/badge/Runtime-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-10b981)](SKILL.md)
@@ -60,7 +61,7 @@ Windows 上最让人抓狂的目录灾难之一，就是**「裸装/散落安装
 ### 安装（跨 Agent Runtime 通用）
 
 ```bash
-# 方式 1：通过 skills CLI 一行安装（发布到 GitHub 后）
+# 方式 1：通过 skills CLI 一行安装
 npx skills add yuwen773/windows-app-migrate
 
 # 方式 2：手动克隆到你的 Agent 全局或项目 Skills 目录

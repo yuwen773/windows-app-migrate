@@ -7,6 +7,7 @@
 > *"One forgotten subfolder during install scatters 50 DLLs next to 37 innocent sibling apps—running the root uninstaller risks wiping them all, while dragging files breaks registry keys, URL protocols, shortcuts, and Win11 context-menu Sparse Appx packages."*
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-windows--app--migrate-blueviolet)](SKILL.md)
+[![skills.sh](https://skills.sh/b/yuwen773/windows-app-migrate)](https://skills.sh/yuwen773/windows-app-migrate)
 [![Windows CI](https://github.com/yuwen773/windows-app-migrate/actions/workflows/ci.yml/badge.svg)](https://github.com/yuwen773/windows-app-migrate/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-blue)](SKILL.md)
 [![Runtime](https://img.shields.io/badge/Runtime-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-10b981)](SKILL.md)
@@ -54,7 +55,7 @@ Full 4-stage boxing of a flat-installed modern Electron/NT desktop messenger sha
 ## Quick Start
 
 ```bash
-# Option 1: Install via skills CLI (once published to GitHub)
+# Option 1: Install via skills CLI
 npx skills add yuwen773/windows-app-migrate
 
 # Option 2: Clone into your agent's skills directory
